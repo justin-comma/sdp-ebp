@@ -1,0 +1,20 @@
+{
+	"name": "elmina-business-park",
+	"version": "1.0.0",
+	"description": "",
+	"main": "",
+	"scripts": {
+		"start": "postcss ./src/scss/style.scss -o ./src/css/style.min.css --minify --watch",
+		"build": "postcss ./src/scss/style.scss -o ./src/css/style.min.css --minify"
+	},
+	"keywords": [],
+	"author": "",
+	"license": "ISC",
+	"devDependencies": {
+		"autoprefixer": "^10.3.4",
+		"postcss-cli": "^9.0.1",
+		"postcss-import": "^14.0.2",
+		"postcss-nesting": "^8.0.1",
+		"tailwindcss": "^2.2.9"
+	}
+}

@@ -1,0 +1,396 @@
+@font-face {
+	font-family: Montserrat-Regular;
+	src: url(../fonts/Montserrat-Regular.ttf);
+}
+
+@font-face {
+	font-family: Montserrat-Medium;
+	src: url(../fonts/Montserrat-Medium.ttf);
+}
+
+@font-face {
+	font-family: Montserrat-Bold;
+	src: url(../fonts/Montserrat-Bold.ttf);
+}
+
+@font-face {
+	font-family: Montserrat-Black;
+	src: url(../fonts/Montserrat-Black.ttf);
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+	img {
+		image-rendering: -webkit-optimize-contrast;
+	}
+	main {
+		background-color: #1a56ac;
+		min-height: calc(100vh - 80px);
+		h1 {
+			text-shadow: 2px 2px 12px #0849a7de;
+			@apply text-4xl font-bold font-Montserrat-Bold sm:text-5xl md:text-5xl xl:text-6xl;
+		}
+		p.text-shadow {
+			text-shadow: 2px 2px 12px #0849a7de;
+		}
+	}
+
+	h2 {
+		line-height: 1.1 !important;
+		@apply text-3xl font-bold font-Montserrat-Bold md:text-4xl lg:text-6xl;
+	}
+
+	h3 {
+		@apply text-2xl font-bold font-Montserrat-Bold;
+	}
+	p {
+		@apply md:text-lg;
+	}
+	body {
+		@apply font-Montserrat text-greyText;
+	}
+	/* Chrome, Safari, Edge, Opera */
+	input::-webkit-outer-spin-button,
+	input::-webkit-inner-spin-button {
+		-webkit-appearance: none;
+		margin: 0;
+	}
+
+	/* Firefox */
+	input[type="number"] {
+		-moz-appearance: textfield;
+	}
+	input.checkbox {
+		width: unset;
+		display: inline-block;
+	}
+}
+
+@layer components {
+	/* -------------------------------------------------------------------------- */
+	/*                                   General                                  */
+	/* -------------------------------------------------------------------------- */
+
+	.navbar a {
+		@apply mx-4 font-Montserrat-Medium text-sm xl:text-base;
+	}
+
+	ul.custom-list li {
+		background: url("../images/elements/list-bullet.png") no-repeat;
+		background-position: 0 8px;
+		padding: 6px 0 6px 28px;
+		@apply m-0 list-none bg-listImageSize;
+	}
+
+	.icons-wrapper {
+		@apply flex flex-wrap justify-around mx-auto mt-4 lg:mt-6;
+
+		.item {
+			@apply w-1/2 md:w-1/4;
+		}
+
+		.icon {
+			max-width: 120px;
+			@apply w-9/12 mx-auto;
+		}
+	}
+	.num {
+		@media only screen and (min-width: 1024px) {
+			font-size: 80px !important;
+		}
+	}
+	.text-strike {
+		@apply block overflow-hidden whitespace-nowrap;
+
+		> span {
+			position: relative;
+			display: inline-block;
+		}
+
+		> span:before,
+		> span:after {
+			content: "";
+			@apply absolute h-0.5 top-2/4 w-9 bg-greyText;
+		}
+
+		> span:before {
+			@apply right-full mr-1;
+		}
+
+		> span:after {
+			@apply left-full ml-1;
+		}
+	}
+
+	.content-px {
+		@apply px-5;
+	}
+
+	.content-max-w {
+		@apply max-w-screen-sm;
+	}
+
+	/* -------------------------------------------------------------------------- */
+	/*                                    Utils                                   */
+	/* -------------------------------------------------------------------------- */
+
+	br.br-block {
+		@apply hidden md:block;
+	}
+
+	section.section-mt {
+		@apply mt-10 md:mt-14 lg:mt-24;
+	}
+
+	section.section-mb {
+		@apply mt-10 md:mb-14 lg:mb-24;
+	}
+
+	.section-pt {
+		@apply pt-14 lg:pt-24;
+	}
+
+	section.section-pb {
+		@apply pb-20 lg:pb-24;
+	}
+
+	.btn-primary {
+		@apply py-3 font-Montserrat-Bold uppercase rounded-full bg-primaryColor md:text-lg;
+	}
+
+	.mobile-menu {
+		transform: translateX(100%);
+		transition: 0.3s;
+
+		&.slide-in {
+			transform: translateX(0);
+		}
+
+		a {
+			@apply mt-5 font-Montserrat-Medium;
+		}
+	}
+
+	/* -------------------------------------------------------------------------- */
+	/*                                   Content                                  */
+	/* -------------------------------------------------------------------------- */
+
+	/* ------------------------------ Main ----------------------------- */
+
+	.industrial-logo {
+		max-width: 260px;
+		@apply w-full md:max-w-md;
+	}
+	#distance-list {
+		@apply lg:max-w-4xl;
+
+		.item {
+			@apply text-center items-center my-4 lg:flex lg:justify-center lg:text-left lg:my-2;
+
+			> .icon {
+				@apply lg:w-16 lg:mx-0 lg:mr-3 w-16;
+			}
+
+			strong {
+				@apply text-xl block mt-2 text-primaryColorLight font-Montserrat-Bold lg:mt-0 lg:leading-4;
+			}
+			p {
+				@apply font-Montserrat-Medium md:text-base leading-tight;
+			}
+		}
+	}
+
+	.draggable .images {
+		width: 194vw;
+		@apply md:w-full;
+	}
+	.draggable::-webkit-scrollbar {
+		display: none;
+	}
+
+	#biggest-parkland {
+		.text-shadow {
+			text-shadow: 2px 2px 8px #0934716e;
+		}
+		p.text-shadow {
+			text-shadow: 1px 1px 6px #093471ab;
+		}
+		.draggable .images {
+			width: 320vw;
+			max-width: 1400px;
+			@apply md:max-w-none md:w-full;
+		}
+	}
+
+	.points {
+		.item {
+			@media only screen and (min-width: 1024px) {
+				width: calc(25% - 20px);
+			}
+			h3 {
+				@apply text-lg md:text-xl lg:text-2xl text-center lg:leading-tight mb-1 lg:mb-2;
+				br {
+					@apply hidden lg:block;
+				}
+			}
+
+			p {
+				@apply text-center lg:leading-tight lg:px-5 lg:text-base;
+				br {
+					@apply hidden lg:block;
+				}
+			}
+			h3,
+			p {
+				@apply leading-tight !important;
+			}
+		}
+		.divider {
+			@apply bg-primaryColorLight h-0.5 lg:h-14 w-full lg:w-0.5 my-3 lg:my-0 lg:mt-1;
+		}
+	}
+
+	/* --------------------------- Masterplan Listing --------------------------- */
+
+	.masterplan-listing {
+		@apply lg:mt-2;
+
+		.item {
+			@apply text-center;
+			@apply pb-4;
+
+			> .icon {
+				@apply m-auto w-14 lg:w-20 pb-2;
+			}
+
+			> p {
+				@apply mt-1 text-sm md:text-base leading-tight md:leading-tight;
+			}
+		}
+	}
+
+	/* ----------------------- Current Development Listing ---------------------- */
+
+	#current-development-listing {
+		@apply lg:flex;
+
+		> .item {
+			@apply m-5 lg:w-1/3 sm:mb-6 pb-4 max-w-sm px-2 mx-auto relative;
+
+			&:nth-child(2) {
+				@apply lg:mx-6;
+			}
+
+			.item-wrapper {
+				@apply flex flex-col;
+			}
+			.item-content {
+				@apply bg-cardBgColor py-5;
+			}
+
+			ul {
+				@apply inline-block;
+				li img {
+					width: 14px;
+					@apply mr-2;
+					&.mr-1 {
+						@apply mr-1;
+					}
+				}
+			}
+		}
+
+		.item-content > strong {
+			@apply block text-left font-Montserrat-Bold pb-3 text-lg;
+		}
+
+		ul li {
+			@apply text-sm mb-1.5;
+
+			img {
+				@apply inline-block;
+			}
+		}
+	}
+
+	.reliable-support .icons-wrapper .item {
+		@apply sm:w-1/4;
+	}
+
+	/* ---------------------------- Registration Form --------------------------- */
+
+	#registration-form-inputs {
+		@apply mt-4 flex flex-col justify-center items-center;
+
+		input {
+			@apply w-full mt-4 py-3 rounded-full text-center bg-white font-Montserrat-Medium text-secondaryColor;
+
+			&::placeholder {
+				@apply text-secondaryColor;
+			}
+		}
+	}
+	button.btn-primary.nav-btn {
+		@apply py-2 md:text-base;
+	}
+
+	/* -------------------------------------------------------------------------- */
+	/*                                Miscellaneous                               */
+	/* -------------------------------------------------------------------------- */
+
+	#rcaptcha {
+		max-width: calc(100vw - 40px);
+		overflow-x: auto;
+		overflow-y: hidden;
+	}
+
+	/* -------------------------------------------------------------------------- */
+	/*                                 Animations                                 */
+	/* -------------------------------------------------------------------------- */
+
+	@keyframes slideUp {
+		0% {
+			transform: translateY(100px);
+			opacity: 0;
+		}
+		100% {
+			transform: translateY(0);
+			opacity: 1;
+		}
+	}
+
+	.animate {
+		opacity: 0;
+
+		&.appear {
+			animation: slideUp 0.8s forwards;
+		}
+		&.appear.delay-1 {
+			animation-delay: 0.1s;
+		}
+		&.appear.delay-2 {
+			animation-delay: 0.2s;
+		}
+		&.appear.delay-3 {
+			animation-delay: 0.3s;
+		}
+		&.appear.delay-4 {
+			animation-delay: 0.4s;
+		}
+		&.appear.delay-5 {
+			animation-delay: 0.5s;
+		}
+		&.appear.delay-6 {
+			animation-delay: 0.6s;
+		}
+		&.appear.delay-7 {
+			animation-delay: 0.7s;
+		}
+		&.appear.delay-8 {
+			animation-delay: 0.8s;
+		}
+	}
+}
